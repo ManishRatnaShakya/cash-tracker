@@ -39,7 +39,11 @@ Built with React, Vite, Recharts and Firebase (Auth + Firestore).
    ```
 7. `npm run dev` and create an account.
 
-To host the app on Firebase Hosting too, run `npm run deploy`. When you deploy somewhere other than Firebase Hosting, add that domain under *Authentication → Settings → Authorized domains*.
+### Hosting
+
+The app is published to GitHub Pages at https://manishratnashakya.github.io/cash-tracker/ by `.github/workflows/deploy.yml` on every push to `main`. One-time setup: in the repo go to **Settings → Pages** and set *Source* to **GitHub Actions**, and add `manishratnashakya.github.io` under Firebase *Authentication → Settings → Authorized domains*. The Firebase web config for the live site goes in `.env.production` (these values are public by design; access is protected by the Firestore rules).
+
+To host on Firebase Hosting instead, run `npm run deploy`. When you deploy somewhere other than Firebase Hosting, add that domain under *Authentication → Settings → Authorized domains*.
 
 ### Data model
 
