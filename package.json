@@ -8,9 +8,12 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "emulators": "npx firebase-tools@latest emulators:start --only auth,firestore --project demo-cash-tracker",
+    "deploy": "npm run build && npx firebase-tools@latest deploy --only firestore:rules,hosting"
   },
   "dependencies": {
+    "firebase": "^13.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "recharts": "^3.11.3"
