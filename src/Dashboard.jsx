@@ -46,9 +46,14 @@ export default function Dashboard({ store, user, onSignOut }) {
         setEntries(list)
         setLoading(false)
       },
-      () => {
+      (err) => {
+        console.error('Loading entries failed', err)
         setLoading(false)
-        setFailure("Couldn't load your entries. Check your connection and reload.")
+        setFailure(
+          err?.code === 'permission-denied'
+            ? 'The database refused access. Publish the rules from firestore.rules in Firebase (Firestore → Rules), then reload.'
+            : "Couldn't load your entries. Check your connection and reload.",
+        )
       },
     )
   }, [store])
@@ -71,7 +76,14 @@ export default function Dashboard({ store, user, onSignOut }) {
 
   // Writes update the list through the store subscription (Firestore applies them locally at once).
   function attempt(promise) {
-    promise.catch(() => setFailure("That change couldn't be saved. Check your connection and try again."))
+    promise.catch((err) => {
+      console.error('Saving failed', err)
+      setFailure(
+        err?.code === 'permission-denied'
+          ? 'The database refused the change. Check the Firestore rules are published.'
+          : "That change couldn't be saved. Check your connection and try again.",
+      )
+    })
   }
 
   function showUndo(removed, message, ms) {
