@@ -19,9 +19,13 @@ const MESSAGES = {
   'auth/too-many-requests': 'Too many attempts. Wait a moment and try again.',
   'auth/popup-closed-by-user': 'Google sign-in was closed before it finished.',
   'auth/network-request-failed': 'Network error. Check your connection.',
+  'auth/operation-not-allowed': 'This sign-in method is turned off. Use Google, or turn on Email/Password in Firebase (Authentication → Sign-in method).',
+  'auth/configuration-not-found': 'Sign-in is not set up in Firebase yet (Authentication → Get started).',
+  'auth/unauthorized-domain': 'This website address is not allowed to sign in. Add it in Firebase (Authentication → Settings → Authorized domains).',
 }
 
 function message(err) {
+  console.error('Sign-in failed', err)
   return MESSAGES[err?.code] || 'Something went wrong. Please try again.'
 }
 
